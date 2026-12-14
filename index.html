@@ -3,25 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back Desk — игры</title>
+<title>Back Desk — уютные игры</title>
+<meta name="description" content="Back Desk — небольшие уютные игры для телефона: новогодняя головоломка «Наряди ёлку», «Нарды во дворе», японские кроссворды «Акварельный альбом».">
+<link rel="icon" href="img/elka.jpg">
 <style>
-  body { margin: 0; padding: 24px 20px 40px; font: 16px/1.5 sans-serif; color: #222; background: #fff; max-width: 640px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  ul { padding-left: 20px; }
-  li { margin: 6px 0; }
-  .muted { color: #666; font-size: 14px; }
+  :root {
+    --paper: #fbf7ee;
+    --line: rgba(80, 120, 190, 0.13);
+    --margin: rgba(214, 72, 72, 0.35);
+    --ink: #24211c;
+    --muted: #6d665b;
+    --card: #fffdf8;
+    --shadow: 0 1px 2px rgba(60, 45, 20, 0.08), 0 8px 24px rgba(60, 45, 20, 0.08);
+    --accent: #c8402f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(90deg, transparent 54px, var(--margin) 54px, var(--margin) 56px, transparent 56px),
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 40px 76px; }
+  header { margin-bottom: 36px; }
+  .logo {
+    display: inline-flex; align-items: center; gap: 12px;
+    font: 700 15px/1 -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  .logo i {
+    width: 34px; height: 24px; border-radius: 4px; display: inline-block;
+    background: linear-gradient(#8a5a33, #6e4424); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.18);
+    position: relative;
+  }
+  .logo i::after { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 2px; background: rgba(255,255,255,0.25); }
+  h1 {
+    font: 700 clamp(32px, 6vw, 48px)/1.1 Georgia, "Times New Roman", serif;
+    margin: 18px 0 12px; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .lead { margin: 0; max-width: 34em; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+
+  .games { display: grid; gap: 18px; }
+  .game {
+    display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: start;
+    background: var(--card); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+    border: 1px solid rgba(60, 45, 20, 0.07);
+  }
+  .game img { width: 112px; height: 112px; border-radius: 24px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .game h2 { font: 700 23px/1.2 Georgia, "Times New Roman", serif; margin: 2px 0 6px; }
+  .game p { margin: 0 0 12px; text-wrap: pretty; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .tags li { font-size: 13px; color: var(--muted); background: #f3ecdd; border-radius: 999px; padding: 3px 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px;
+    border-radius: 12px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+  .btn:hover { background: #000; }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 18px; height: 18px; }
+
+  footer {
+    margin-top: 44px; padding-top: 20px; border-top: 1px dashed rgba(60, 45, 20, 0.25);
+    color: var(--muted); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 24px;
+  }
+  footer a { color: inherit; }
+  a:focus-visible { outline: 3px solid #5b8def; outline-offset: 3px; border-radius: 6px; }
+
+  @media (max-width: 560px) {
+    body { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 24px 24px, 24px 24px; }
+    .wrap { padding: 32px 16px 32px; }
+    .game { grid-template-columns: 72px 1fr; gap: 14px; padding: 16px; }
+    .game img { width: 72px; height: 72px; border-radius: 16px; }
+    .game h2 { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
-<h1>Back Desk</h1>
-<p class="muted">Небольшие уютные игры для телефона и браузера.</p>
-<h2>Игры в RuStore</h2>
-<ul>
-  <li><a href="https://www.rustore.ru/catalog/app/ru.backdesk.elka">Наряди ёлку</a> — новогодняя головоломка: разложи ёлочные игрушки по коробкам</li>
-  <li><a href="https://www.rustore.ru/catalog/app/ru.backdesk.nardy">Нарды во дворе</a> — длинные и короткие нарды с соседями по двору</li>
-  <li><a href="https://www.rustore.ru/catalog/app/ru.backdesk.akvarel">Акварельный альбом</a> — японские кроссворды, которые расцветают акварелью</li>
-</ul>
-<p><a href="privacy.html">Политика конфиденциальности</a></p>
-<p>Связь: <a href="mailto:backdesk@mail.ru">backdesk@mail.ru</a></p>
+<div class="wrap">
+  <header>
+    <div class="logo"><i aria-hidden="true"></i>Back Desk</div>
+    <h1>Уютные игры <em>с задней парты</em></h1>
+    <p class="lead">Небольшие спокойные игры для телефона: без таймеров и спешки, с тёплыми вещами из детства — ёлочными игрушками, нардами во дворе и акварелью в альбоме.</p>
+  </header>
+
+  <main class="games">
+    <article class="game">
+      <img src="img/elka.jpg" alt="Иконка игры «Наряди ёлку»" width="112" height="112">
+      <div>
+        <h2>Наряди ёлку</h2>
+        <p>Коробки с антресолей, а в них всё перепутано. Разложи стеклянные шары, шишки и сосульки по своим коробкам — и каждая игрушка повиснет на ёлке.</p>
+        <ul class="tags"><li>головоломка</li><li>новогодняя</li><li>0+</li><li>без интернета</li></ul>
+        <a class="btn" href="https://www.rustore.ru/catalog/app/ru.backdesk.elka">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Скачать в RuStore
+        </a>
+      </div>
+    </article>
+
+    <article class="game">
+      <img src="img/nardy.jpg" alt="Иконка игры «Нарды во дворе»" width="112" height="112">
+      <div>
+        <h2>Нарды во дворе</h2>
+        <p>Длинные и короткие нарды с соседями по двору: у каждого свой характер и любимые ходы. Сосед Гоша научит, если ни разу не играл.</p>
+        <ul class="tags"><li>настольная</li><li>длинные и короткие</li><li>обучение на доске</li></ul>
+        <a class="btn" href="https://www.rustore.ru/catalog/app/ru.backdesk.nardy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Скачать в RuStore
+        </a>
+      </div>
+    </article>
+
+    <article class="game">
+      <img src="img/akvarel.jpg" alt="Иконка игры «Акварельный альбом»" width="112" height="112">
+      <div>
+        <h2>Акварельный альбом</h2>
+        <p>Японские кроссворды, из которых складываются большие картины. Реши кусочек — и он расцветает акварелью: снеговик, матрёшка, домик у озера.</p>
+        <ul class="tags"><li>японские кроссворды</li><li>логика</li><li>задача дня</li></ul>
+        <a class="btn" href="https://www.rustore.ru/catalog/app/ru.backdesk.akvarel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+          Скачать в RuStore
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Связь: <a href="mailto:backdesk@mail.ru">backdesk@mail.ru</a></span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+  </footer>
+</div>
 </body>
 </html>
